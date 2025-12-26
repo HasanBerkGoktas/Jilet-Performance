@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jilet Performance</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jilet Performance | Drag Racing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ff0000;
+    }
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ff0000; }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, #000, #120000);
+    }
+    .hero h1 {
+      font-size: 70px;
+      letter-spacing: 6px;
+    }
+    .hero span { color: #ff0000; }
+    .hero p {
+      margin-top: 20px;
+      max-width: 750px;
+      color: #aaa;
+      font-size: 15px;
+    }
+    .hero button {
+      margin-top: 45px;
+      padding: 16px 45px;
+      background: #ff0000;
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+    .hero button:hover { background: #ff2a2a; }
+
+    section { padding: 90px 60px; }
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 50px;
+      border-left: 5px solid #ff0000;
+      padding-left: 15px;
+    }
+
+    .race-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+    }
+    .race {
+      background: rgba(255,255,255,0.04);
+      padding: 35px;
+      border-radius: 18px;
+      transition: 0.3s;
+    }
+    .race:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(255,0,0,0.25);
+    }
+    .race h3 { color: #ff0000; margin-bottom: 15px; }
+    .race p { color: #ccc; font-size: 14px; }
+
+    .leaderboard {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+    }
+    .leaderboard th, .leaderboard td {
+      padding: 18px;
+      border-bottom: 1px solid #222;
+      text-align: center;
+    }
+    .leaderboard th {
+      color: #ff0000;
+      font-size: 14px;
+    }
+    .leaderboard td { color: #ccc; font-size: 14px; }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      flex-wrap: wrap;
+      gap: 50px;
+    }
+    .stat h2 {
+      font-size: 52px;
+      color: #ff0000;
+    }
+    .stat p { color: #aaa; }
+
+    footer {
+      background: #000;
+      padding: 35px;
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+    }
+  .filter-btn{background:#111;border:1px solid #ff0000;color:#fff;padding:10px 22px;cursor:pointer;font-family:'Orbitron',sans-serif;transition:.3s}.filter-btn:hover{background:#ff0000}
+  .car-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  filter: brightness(0.9) contrast(1.15);
+  transition: 0.4s;
+}
+
+
+.race:hover .car-img {
+  transform: scale(1.06);
+  filter: brightness(1) contrast(1.25);
+}
+#loadMoreBtn {
+  padding: 16px 40px;
+  background: #ff0000;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#loadMoreBtn:hover {
+  background: #ff2a2a;
+}
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+
+.sponsor-card {
+  background: #000;
+  padding: 40px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
+  border: 1px solid #111;
+}
+
+.sponsor-card img {
+  max-width: 100%;
+  max-height: 80px;
+  filter: grayscale(100%) brightness(0.8);
+  transition: 0.4s;
+}
+
+.sponsor-card:hover {
+  transform: translateY(-8px);
+  border-color: #ff0000;
+}
+
+.sponsor-card:hover img {
+  filter: grayscale(0%) brightness(1);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 35px;
+}
+
+.product-card {
+  background: rgba(255,255,255,0.05);
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  transition: 0.4s;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(255,0,0,0.25);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.product-card h3 {
+  color: #ff0000;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.product-card span {
+  display: block;
+  font-size: 18px;
+  margin: 15px 0;
+  color: #fff;
+}
+
+.product-card button {
+  padding: 12px 28px;
+  background: #ff0000;
+  border: none;
+  color: #fff;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product-card button:hover {
+  background: #ff2a2a;
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JİLET PERFORMANCE</div>
+  <nav>
+    <a href="#">Ana Sayfa</a>
+    <a href="#yaris">Yarışlar</a>
+    <a href="#siralama">Sıralama</a>
+    <a href="#istatistik">İstatistik</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>JİLET <span>PERFORMANCE</span></h1>
+  <p>Saf hız. Kısa mesafe. Maksimum güç. Türkiye’nin en agresif drag yarış platformu.</p>
+<button onclick="scrollToCars()">YARIŞLARI GÖR</button>
+
+</section>
+
+<section id="yaris">
+  <div class="section-title">ABD Drag Racing Sistemleri</div>
+  <div class="race-types">
+    <div class="race"><h3>No Prep Racing</h3><p>ABD'nin en sert drag formatı. Hazırlıksız pist, tutuş yok. Saf güç ve pilot yeteneği.</p></div>
+    <div class="race"><h3>Outlaw Drag</h3><p>Kural minimum. Aşırı modifiyeli araçlar, 2000+ HP canavarlar.</p></div>
+    <div class="race"><h3>Grudge Racing</h3><p>Kişisel kapışmalar. Para, itibar ve sokak ruhu.</p></div>
+    <div class="race"><h3>Small Tire</h3><p>Lastik limiti olan teknik drag yarışları. ABD’de çok popüler.</p></div>
+    <div class="race"><h3>Big Tire</h3><p>En hızlı sınıf. Tam yarış şasisi, parachute, maksimum hız.</p></div>
+    <div class="race"><h3>Street Legal</h3><p>Plakalı ama ölümcül hızlı araçlar.</p></div>
+    <div class="race"><h3>Rolling Race</h3><p>Texas-Chicago arası otoban yarışları</p></div>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="section-title">Drag Cars</div>
+
+  <div id="carContainer" class="race-types"></div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <button id="loadMoreBtn">DAHA FAZLA ARAÇ</button>
+  </div>
+</section>
+
+
+
+
+<section id="siralama">
+  <div class="section-title">En Hızlı Süreler</div>
+  <table class="leaderboard">
+  <tr><th>Sıra</th><th>Pilot</th><th>Araç</th><th>HP</th><th>1/4 Mile</th><th>MPH</th></tr>
+  <tr><td>1</td><td>OutlawMike</td><td>'69 Camaro</td><td>2800</td><td>7.42s</td><td>198</td></tr>
+  <tr><td>2</td><td>NoPrepJoe</td><td>Foxbody Mustang</td><td>2500</td><td>7.68s</td><td>192</td></tr>
+  <tr><td>3</td><td>GrudgeX</td><td>Dodge Charger</td><td>2200</td><td>7.91s</td><td>189</td></tr>
+  <tr><td>4</td><td>AWDKing</td><td>Nissan GTR</td><td>1800</td><td>8.22s</td><td>185</td></tr>
+</table>
+</section>
+
+<div class="race-types">
+
+  <div class="race">
+    <img class="car-img" src="camaro.jpg" alt="Drag Camaro">
+    <h3>Chevrolet Camaro</h3>
+    <p>No Prep • 2800 HP • Big Tire</p>
+  </div>
+
+  <div class="race">
+    <img class="car-img" src="mustang.webp" alt="Drag Mustang">
+    <h3>Ford Mustang</h3>
+    <p>Outlaw • Twin Turbo • Small Tire</p>
+  </div>
+
+  <div class="race">
+    <img class="car-img" src="gtr.webp" alt="Drag GTR">
+    <h3>Nissan GTR R35</h3>
+    <p>AWD • 1800 HP • Street / Strip</p>
+  </div>
+
+<div class="race">
+    <img class="car-img" src="corvette.jpg" alt="Drag corvette">
+    <h3>Corvette</h3>
+    <p>RWD • 1400 HP • Street / Strip</p>
+  </div>
+
+<div class="race">
+    <img class="car-img" src="civic.avif" alt="Drag civic">
+    <h3>Honda Civic</h3>
+    <p>FWD • 1500 HP • Street / Strip</p>
+  </div>
+
+</div>
+
+<section id="products">
+  <div class="section-title">Jilet Performance Products</div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="jilet-hoodie.jpg" alt="Jilet Hoodie">
+      <h3>Jilet Drag Hoodie</h3>
+      <p>Street • Track • Night Runs</p>
+      <span>₺1.299</span>
+      <button>SEPETE EKLE</button>
+    </div>
+
+    <div class="product-card">
+      <img src="jilet-tshirt.jpg" alt="Jilet T-Shirt">
+      <h3>Jilet Performance T-Shirt</h3>
+      <p>1320 Inspired</p>
+      <span>₺599</span>
+      <button>SEPETE EKLE</button>
+    </div>
+
+    <div class="product-card">
+      <img src="jilet-cap.jpg" alt="Jilet Cap">
+      <h3>Jilet Drag Cap</h3>
+      <p>No Prep Style</p>
+      <span>₺449</span>
+      <button>SEPETE EKLE</button>
+    </div>
+
+    <div class="product-card">
+      <img src="jilet-sticker.jpg" alt="Sticker">
+      <h3>Jilet Sticker Pack</h3>
+      <p>Track Ready</p>
+      <span>₺199</span>
+      <button>SEPETE EKLE</button>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="video">
+  <div class="section-title">ABD Drag Video Gallery</div>
+
+  <div style="margin-bottom:30px; display:flex; gap:15px; flex-wrap:wrap;">
+    <button onclick="filterCars('all')" class="filter-btn">Tümü</button>
+    <button onclick="filterCars('camaro')" class="filter-btn">Camaro</button>
+    <button onclick="filterCars('mustang')" class="filter-btn">Mustang</button>
+    <button onclick="filterCars('gtr')" class="filter-btn">GTR</button>
+    <button onclick="filterCars('corvette')" class="filter-btn">Corvette</button>
+    <button onclick="filterCars('civic')" class="filter-btn">Civic</button>
+    <button onclick="filterCars('dragster')" class="filter-btn">Draster</button>
+    
+  </div>
+
+  <div class="race-types">
+    <div class="race video-card camaro">
+      <h3>Camaro No Prep</h3>
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/9p8F0ZKzJzQ" allowfullscreen></iframe>
+    </div>
+    <div class="race video-card mustang">
+      <h3>Mustang Outlaw</h3>
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/2YlX5k0jZ3A" allowfullscreen></iframe>
+    </div>
+    <div class="race video-card gtr">
+      <h3>Nissan GTR Drag</h3>
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/Q9n2YxZzZ7Q" allowfullscreen></iframe>
+    </div>
+    <div class="race video-card gtr">
+      <h3>Chevrolet Corvette C6</h3>
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/Q9n2YxZzZ7Q" allowfullscreen></iframe>
+    </div>
+     <div class="race video-card gtr">
+      <h3>Honda Civic</h3>
+      <iframe width="100%" height="200" src="https://www.youtube.com/watch?v=FNNVbBeUbvk" allowfullscreen></iframe>
+    </div>
+    <dic class="race video-card dragster">
+        <h3>Dragster</h3>
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/Q9n2YxZzZ7Q" allowfullscreen></iframe>
+    </div>
+    </dic>
+  </div>
+</section>
+
+<section id="istatistik">
+  <div class="section-title">Drag İstatistikleri</div>
+  <div class="stats">
+    <div class="stat"><h2>+180</h2><p>Yarış</p></div>
+    <div class="stat"><h2>+420</h2><p>Araç</p></div>
+    <div class="stat"><h2>8.9s</h2><p>En Hızlı Süre</p></div>
+  </div>
+</section>
+<section id="sponsors">
+  <div class="section-title">Official Sponsors</div>
+
+  <div class="sponsor-grid">
+
+    <div class="sponsor-card">
+      <img src="1320video.jpg" alt="1320 Video">
+    </div>
+
+    <div class="sponsor-card">
+      <img src="vp.webp" alt="VP Racing Fuels">
+    </div>
+
+    <div class="sponsor-card">
+      <img src="holley_red_blackbars.webp" alt="Holley">
+    </div>
+
+    <div class="sponsor-card">
+      <img src="mt.png" alt="Mickey Thompson">
+    </div>
+
+<div class="sponsor-card">
+      <img src="NX_LOGO_TM.jpg" alt="NX Nitrous">
+    </div>
+  </div>
+<div class="sponsor-card">
+      <img src="nos-logo.png" alt="Nos">
+    </div>
+
+    <div class="sponsor-card">
+      <img src="ProCharger-contingency-decal.jpeg.webp" alt="Procharger">
+    </div>
+</section>
+
+<footer>
+  © 2025 Jilet Drag Racing | Built for Speed
+</footer>
+
+<script>
+function scrollToCars() {
+  document.getElementById("yaris")
+    .scrollIntoView({ behavior: "smooth" });
+}
+const events = [
+  { name: "Texas Street Night", cars: ["camaro","mustang"] },
+  { name: "LA Midnight Drag", cars: ["gtr","supra"] }
+];
+
+const cars = [
+  { name: "69 Camaro", hp: "2800 HP", img: "camaro.jpg" },
+  { name: "Foxbody Mustang", hp: "2500 HP", img: "foxbody.webp" },
+  { name: "Nissan GTR", hp: "1800 HP", img: "draggtr.jpg" },
+  { name: "Toyota Supra", hp: "1600 HP", img: "supra.jpg" },
+  { name: "Dodge Charger", hp: "2200 HP", img: "charger.webp" },
+];
+
+let visibleCount = 3;
+const step = 3;
+
+const container = document.getElementById("carContainer");
+const btn = document.getElementById("loadMoreBtn");
+
+function renderCars() {
+  container.innerHTML = "";
+
+  cars.slice(0, visibleCount).forEach(car => {
+    container.innerHTML += `
+      <div class="race">
+        <img class="car-img" src="${car.img}">
+        <h3>${car.name}</h3>
+        <p>${car.hp}</p>
+      </div>
+    `;
+  });
+
+  if (visibleCount >= cars.length) {
+    btn.style.display = "none";
+  }
+}
+
+btn.addEventListener("click", () => {
+  visibleCount += step;
+  renderCars();
+});
+
+renderCars();
+
+
+function filterCars(type){
+  const cards=document.querySelectorAll('.video-card');
+  cards.forEach(card=>{
+    if(type==='all'||card.classList.contains(type)){
+      card.style.display='block';
+    }else{
+      card.style.display='none';
+    }
+  });
+}
+</script>
+</body>
+</html>
+
+</body>
+</html>
